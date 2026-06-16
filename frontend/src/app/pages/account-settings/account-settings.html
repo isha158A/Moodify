@@ -1,0 +1,41 @@
+<div class="overlay">
+  <div class="modal">
+
+    <span class="close" (click)="close()">✕</span>
+
+    <h1 class="logo"><img src="assets/images/logo.png" alt="Logo" /></h1>
+    <h2>Account Settings</h2>
+
+    <form [formGroup]="form" (ngSubmit)="save()">
+
+      <label>FULL NAME</label>
+      <input type="text" formControlName="name" />
+
+      <label>EMAIL</label>
+      <input type="email" formControlName="email" />
+
+      <label>PHONE NUMBER</label>
+      <input type="text" formControlName="phone" />
+
+      <label>PRIMARY LANGUAGE</label>
+      <select formControlName="language">
+        <option>English</option>
+        <option>Hindi</option>
+        <option>Korean</option>
+        <option>Tamil</option>
+      </select>
+
+      <label>CONTENT MATURITY</label>
+      <select formControlName="maturity">
+        <option>All Ages</option>
+        <option>13+</option>
+        <option>16+</option>
+        <option>Adult (18+)</option>
+      </select>
+
+      <button class="save-btn">Save Changes</button>
+      <button type="button" class="secondary-btn">Change Password</button>
+
+    </form>
+  </div>
+</div>

@@ -1,0 +1,13 @@
+@if (movie) {
+  <div class="movie-card" (click)="openMovie(movie.id)">
+    <img
+      [src]="tmdbConfig.imagePath + movie.poster_path"
+      alt="movie image"
+      loading="lazy"
+    >
+    <div class="overlay">
+    <p class="title">{{ movie.original_title }}</p>
+  </div>
+  <span class="rating">⭐ {{ movie.vote_average }}</span>
+</div>
+}

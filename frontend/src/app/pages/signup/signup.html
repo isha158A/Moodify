@@ -1,0 +1,77 @@
+<div class="h-screen bg" [ngStyle]="{ 'background-image': 'url(' + bgUrl + ')' }">
+  <div class="overlay"></div>
+
+  <div class="login-container">
+    <div class="login-card">
+      <h1>Sign Up</h1>
+      <form class="form-field" [formGroup]="profileForm" (ngSubmit)="onSubmit()">
+        <div class="name">
+
+          <div class="field">
+            <input type="text" class="input" formControlName="firstname"  placeholder="First Name"/>
+
+            @if (profileForm.get('firstname')?.touched && profileForm.get('firstname')?.invalid) {
+            <span class="error-text">First name is required</span>
+            }
+          </div>
+
+          <div class="field">
+            <input type="text" class="input" formControlName="lastname" placeholder="Last Name" />
+
+            @if (profileForm.get('lastname')?.touched && profileForm.get('lastname')?.invalid) {
+            <span class="error-text">Last name is required</span>
+            }
+          </div>
+
+        </div>
+        <input id="email" type="email" class="input" formControlName="email" placeholder="Email" />
+
+        @if (profileForm.get('email')?.touched && profileForm.get('email')?.invalid) {
+        <span class="error-text">
+          @if (profileForm.get('email')?.errors?.['required']) { Email is required. }
+          @if (profileForm.get('email')?.errors?.['email']) { Enter a valid email. }
+        </span>
+        }
+       <!-- <input id="phone" type="tel" class="input" formControlName="phonenumber" placeholder="Phone Number" />
+
+        @if (profileForm.get('phonenumber')?.touched && profileForm.get('phonenumber')?.invalid) {
+        <span class="error-text">
+          @if (profileForm.get('phonenumber')?.errors?.['required']) {
+          Phone number is required.
+          }
+          @if (profileForm.get('phonenumber')?.errors?.['minlength']) {
+          Phone number must be at least 10 digits.
+          }
+        </span>
+        }-->
+        <div class="relative">
+          <input id="password" [type]="showPassword ? 'text' : 'password'" class="input w-full"
+            formControlName="password" placeholder="Password" />
+          <span class="toggle" (click)="showPassword = !showPassword">
+            {{ showPassword ? 'Hide' : 'Show' }}
+          </span>
+        </div>
+
+        @if (profileForm.get('password')?.touched && profileForm.get('password')?.invalid) {
+        <span class="error-text">
+          @if (profileForm.get('password')?.errors?.['required']) { Password is required. }
+          @if (profileForm.get('password')?.errors?.['minlength']) { Password must be at least 6 chars. }
+        </span>
+        }
+
+
+        <button type="submit" class="login-btn" [disabled]="profileForm.invalid"> Sign Up
+        </button>
+
+        <div class="options">
+          <label>
+            <input type="checkbox" /> Remember me
+          </label>
+
+        </div>
+
+        <p class="signup"> Already have an account?? <a routerLink="/login">Sign In now</a></p>
+      </form>
+    </div>
+  </div>
+</div>

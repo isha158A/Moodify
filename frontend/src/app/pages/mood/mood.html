@@ -1,0 +1,18 @@
+<div class="mood-container">
+  <h2>WHAT'S YOUR MOOD TODAY?</h2>
+  <p>
+    Let Moodify curate the perfect watch experience based on how you're feeling right now.
+  </p>
+
+  <div class="mood-grid">
+    <div
+      *ngFor="let mood of moods"
+      class="mood-card"
+      [ngClass]="[mood.class, selectedMood === mood.name ? 'active' : '']"
+      (click)="selectMood(mood.name)"
+    >
+      <div class="emoji">{{ mood.emoji }}</div>
+      <div class="label">{{ mood.name }}</div>
+    </div>
+  </div>
+</div>

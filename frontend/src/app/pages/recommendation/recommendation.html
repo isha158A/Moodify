@@ -1,0 +1,21 @@
+<div class="recommendation-page">
+  <h2 class="title">
+    Recommended for You Only
+  </h2>
+  <p class="subtitle">
+    Because you're feeling <b>{{ mood }}</b> 
+    and like <b>{{ genre }}</b> movies in 
+    <b>{{ region }}</b> 
+  </p>
+  <div *ngIf="loading" class="loader"></div>
+  <div class="movie-grid" *ngIf="!loading">
+    <div class="movie-card" *ngFor="let movie of movies" [routerLink]="['/movie-details', movie.id]">
+      <img 
+        [src]="'https://image.tmdb.org/t/p/w500' + movie.poster_path" 
+        alt="movie"
+      />
+      <h3>{{ movie.title }}</h3>
+      <p>⭐ {{ movie.vote_average }}</p>
+    </div>
+  </div>
+</div>

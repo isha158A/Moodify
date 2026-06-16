@@ -1,0 +1,141 @@
+.mood-container {
+  position: relative;
+  margin-top: 20px;
+  margin: 20px 20px 20px 20px;
+  padding: 20px 20px 20px 20px;
+
+  max-width: 1400px;
+  border-radius: 20px;
+
+  background: rgba(20, 20, 25, 0.7);
+  backdrop-filter: blur(20px);
+
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+.mood-container h2 {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: rgb(234, 21, 21);
+}
+
+.mood-container p {
+  color: #aaa;
+  margin-bottom: 25px;
+}
+.mood-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 18px;
+}
+.mood-card {
+  padding: 18px;
+  border-radius: 16px;
+  text-align: center;
+  cursor: pointer;
+
+  transition: all 0.25s ease;
+  border: 2px solid transparent;
+}
+
+.mood-card:hover {
+  transform: translateY(-6px) scale(1.03);
+}
+
+.mood-card.active {
+  border: 2px solid #4da3ff;
+  box-shadow: 0 0 20px rgba(77, 163, 255, 0.5);
+}
+
+.emoji {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.label {
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.happy {
+  background: linear-gradient(135deg, #5a4500, #f5b700);
+}
+.sad {
+  background: linear-gradient(135deg, #1f2f45, #3c6e9e);
+}
+.excited {
+  background: linear-gradient(135deg, #4a0d0d, #ff1e1e);
+}
+.romantic {
+  background: linear-gradient(135deg, #4a1d3a, #ff4d88);
+}
+.thrilled {
+  background: linear-gradient(135deg, #2a295a, #6a67ce);
+}
+.chill {
+  background: linear-gradient(135deg, #0f3d2e, #28c76f);
+}
+.scary {
+  background: linear-gradient(135deg, #2e1a1a, #ff4d4d);
+}
+.scared {
+  background: linear-gradient(135deg, #1a2e2e, #4dffff);
+}
+@media (max-width: 1200px) {
+  .mood-container {
+    padding: 18px;
+  }
+}
+
+/* <= 900px */
+@media (max-width: 900px) {
+  .mood-grid {
+    gap: 14px;
+  }
+}
+
+/* <= 600px */
+@media (max-width: 600px) {
+  .mood-container {
+    padding: 15px;
+  }
+
+  .emoji {
+    font-size: 24px;
+  }
+
+  .label {
+    font-size: 14px;
+  }
+}
+
+/* <= 400px */
+@media (max-width: 400px) {
+  .mood-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .mood-card {
+    padding: 14px;
+  }
+
+  .emoji {
+    font-size: 22px;
+  }
+}
+
+/* <= 280px (extra small devices) */
+@media (max-width: 280px) {
+  .mood-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mood-card {
+    padding: 12px;
+  }
+
+  .label {
+    font-size: 13px;
+  }
+}

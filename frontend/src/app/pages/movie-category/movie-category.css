@@ -1,0 +1,176 @@
+.movie-row {
+  width: 100%;
+  margin-top: 10px;
+}
+
+.title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 20px 20px 10px;
+}
+
+.title {
+  color: #fff;
+  font-size: clamp(20px, 4vw, 28px); 
+  font-weight: 800;
+  position: relative;
+  letter-spacing: 0.5px;
+}
+
+.title::before {
+  content: "";
+  position: absolute;
+  left: -12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 70%;
+  background: #ff1e1e;
+  border-radius: 2px;
+  box-shadow: 0 0 10px rgba(255,0,0,0.6);
+}
+
+swiper-container {
+  --swiper-navigation-color: red;
+  --swiper-navigation-size: 15px;
+  position: relative;
+}
+.mySwiper {
+  padding: 10px 10px 10px;
+}
+
+swiper-slide {
+  transition: transform 0.3s ease;
+}
+
+swiper-slide img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 20px;
+  transition: 0.3s;
+}
+
+swiper-slide:hover img {
+  transform: scale(1.08);
+  box-shadow: 0 15px 25px rgba(255, 0, 0, 0.4);
+}
+swiper-container::part(button-prev),
+swiper-container::part(button-next) {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  backdrop-filter: blur(10px);
+  transition: 0.3s;
+}
+
+
+swiper-container::part(button-prev):hover,
+swiper-container::part(button-next):hover {
+  background: whitesmoke;
+}
+
+.mySwiper::before,
+.mySwiper::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 80px;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+.loading {
+  margin-left: 20px;
+  opacity: 0.7;
+  font-size: 14px;
+}
+
+@media (max-width: 480px) {
+  swiper-slide img {
+    height: 160px;
+  }
+
+  .mySwiper {
+    padding: 10px 10px 30px;
+  }
+}
+
+@media (max-width: 320px) {
+  swiper-slide img {
+    height: 140px;
+  }
+}
+@media (max-width:1024px){
+
+  .title{
+    font-size:30px;
+  }
+
+  .mySwiper{
+    padding:0 18px 28px;
+  }
+
+}
+
+@media (max-width:768px){
+
+  .title{
+    margin:18px 0 8px 16px;
+    font-size:26px;
+  }
+
+  .mySwiper{
+    padding:0 15px 25px;
+  }
+
+}
+
+@media (max-width:752px){
+
+  .title{
+    margin:18px 0 8px 12px;
+    font-size:26px;
+  }
+
+  .mySwiper{
+    padding:0 10px 15px;
+  }
+
+}
+@media (max-width:480px){
+
+  .title{
+    margin:15px 0 8px 12px;
+    font-size:22px;
+  }
+
+  .mySwiper{
+    padding:0 12px 22px;
+  }
+
+  .swiper-button-next,
+  .swiper-button-prev{
+    display:none;
+  }
+
+}
+
+@media (max-width:320px){
+
+  .title{
+    margin:12px 0 6px 10px;
+    font-size:20px;
+  }
+
+  .mySwiper{
+    padding:0 10px 20px;
+  }
+
+}

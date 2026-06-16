@@ -1,0 +1,65 @@
+<div class="h-screen bg" [ngStyle]="{ 'background-image': 'url(' + bgUrl + ')' }">
+  <div class="overlay"></div>
+  <div class="login-container">
+    <div class="login-card">
+      <h1>Sign In</h1>
+
+      <form class="form-field" [formGroup]="profileForm" (ngSubmit)="onSubmit()">
+        <input
+          id="email"
+          type="email"
+          class="input"
+          formControlName="email"
+          placeholder="Email or Phone Number"
+        />
+
+        @if (profileForm.get('email')?.touched && profileForm.get('email')?.invalid) {
+          <span class="error-text">
+            @if (profileForm.get('email')?.errors?.['required']) {
+              Email is required.
+            }
+            @if (profileForm.get('email')?.errors?.['email']) {
+              Enter a valid email.
+            }
+          </span>
+        }
+
+        <div class="relative">
+          <input
+            id="password"
+            [type]="showPassword ? 'text' : 'password'"
+            class="input w-full"
+            formControlName="password"
+            placeholder="Password"
+          />
+          <span class="toggle" (click)="showPassword = !showPassword">
+            {{ showPassword ? 'Hide' : 'Show' }}
+          </span>
+        </div>
+
+        @if (profileForm.get('password')?.touched && profileForm.get('password')?.invalid) {
+          <span class="error-text">
+            @if (profileForm.get('password')?.errors?.['required']) {
+              Password is required.
+            }
+            @if (profileForm.get('password')?.errors?.['minlength']) {
+              Password must be at least 6 chars.
+            }
+          </span>
+        }
+
+        <button type="submit" class="login-btn">Sign In</button>
+
+        <div class="options">
+          <label> <input type="checkbox" /> Remember me </label>
+          <a href="#">Forgot Password?</a>
+        </div>
+        <p *ngIf="loginError" style="color: red; margin-top: 10px">
+          {{ loginError }}
+        </p>
+
+        <p class="signup">New to Netflix? <a routerLink="/signup">Sign up now </a></p>
+      </form>
+    </div>
+  </div>
+</div>

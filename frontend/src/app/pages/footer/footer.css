@@ -1,0 +1,148 @@
+.footer {
+  background: linear-gradient(to top, #000, #0a0a0a);
+  color: #aaa;
+  padding: 40px 20px 40px;
+  position: relative;
+  overflow: hidden;
+
+}
+
+.footer::before {
+  content: "";
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(255, 0, 0, 0.15), transparent 70%);
+  top: -100px;
+  left: -100px;
+  z-index: 0;
+}
+.footer-container {
+  max-width: 1400px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  text-align: left;
+  align-items: center;
+  gap: 40px; 
+}
+.footer-logo {
+  width: 180px;  
+  height: auto;
+  object-fit: contain;
+}
+
+/* TEXT */
+.footer-left p {
+  margin: 10px 0;
+ 
+  font-size: 16px;
+  color: #888;
+  max-width: 300px;
+}
+
+.social {
+  display: flex;
+  gap: 10px;
+}
+
+.social a {
+  width: 40px;
+  height: 40px;
+  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid #222;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #aaa;
+  transition: 0.3s;
+}
+
+.social a:hover {
+  background: #ff1e1e;
+  color: white;
+  transform: translateY(-3px);
+}
+
+/* ACCOUNT */
+h3 {
+  color: rgb(127, 16, 16);
+  font-size: 22px;
+    font-weight: 800;
+  margin-bottom: 12px;
+  
+
+}
+
+.footer-section ul {
+  list-style:circle;
+  font-size: 15px;
+  font-weight: 500;
+
+}
+
+.footer-section li {
+  margin: 8px 0;
+}
+
+.footer-section a {
+  text-decoration: none;
+  color: #777;
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+.footer-section a:hover {
+  color: #ff1e1e;
+  
+}
+.footer-bottom {
+
+  margin-top: 40px;
+  padding-top: 20px;
+
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.footer-bottom p {
+    text-align: center;
+  font-size: 15px;
+  color: #dd3f3f;
+   
+
+
+}
+
+
+@media (max-width: 768px) {
+  .footer-container {
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+}
+
+@media (max-width: 320px) {
+  .logo {
+    font-size: 16px;
+  }
+
+  .footer-left p {
+    font-size: 11px;
+  }
+
+  .apps button {
+    font-size: 10px;
+    padding: 5px 8px;
+  }
+}

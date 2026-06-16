@@ -1,0 +1,15 @@
+<div class="genre-container">
+  <h2>Browse by Genre</h2>
+  <p>Select your vibe</p>
+
+  <div class="genre-grid">
+    <div 
+      class="genre-card"
+      *ngFor="let genre of genres"
+      [ngClass]="[genre.class, selectedGenre === genre.name ? 'active' : '']"
+      (click)="selectGenre(genre)"
+    >
+      {{ genre.name }}
+    </div>
+  </div>
+</div>

@@ -1,0 +1,77 @@
+<div class="home-page">
+  <div class="banner">
+    <img class="banner-img" [src]="tmdbConfig?.imagePath +bannerMovie?.poster_path" />
+    <div class="movie-info text-white">
+  <h1 class="banner-heading">
+    {{ bannerMovie?.original_title }}
+  </h1>
+  <div class="banner-meta">
+    <span class="rating">⭐ {{ bannerMovie?.vote_average }}</span>
+    <span>{{ bannerMovie?.release_date }}</span>
+    <span>{{ bannerMovie?.original_language | uppercase }}</span>
+  </div>
+  <p class="banner-description">
+    {{ bannerMovie?.overview }}
+  </p>
+  <div class="extra-info">
+    <p>
+      <span>Genres:</span>
+      {{ bannerMovie?.genres?.slice(0, 3).join(', ') }}
+    </p>
+    <p>
+      <span>Cast:</span>
+      {{ bannerMovie?.cast?.slice(0, 5).join(', ') }}
+    </p>
+  </div>
+  <div class="banner-action">
+    <button
+      type="button"
+      class="play-btn"
+      [routerLink]="['/movie-details', bannerMovie?.id]"
+    >
+      Play
+    </button>
+    <button
+      type="button"
+      class="info-btn"
+      [routerLink]="['/movie-details', bannerMovie?.id]"
+    >
+      More Info
+    </button>
+    </div>
+   </div>
+    </div>
+  </div>
+  <app-mood (select)="onMoodSelected($event)"></app-mood>
+  <div class="movie-categories text-white ">
+    <app-movie-category *ngIf="recommendedMovies.length" [title]="'Because you\'re feeling ' + selectedMood"
+      [movieList]="recommendedMovies">
+    </app-movie-category>
+    <app-movie-category [title]="'Trending'" [movieList]="popularMovies"></app-movie-category>
+    <app-genre (select)="onGenreSelected($event)"></app-genre>
+    <app-movie-category *ngIf="recommendedMovies.length" [title]="'Because you want to see ' + selectedGenre"
+      [movieList]="recommendedMovies">
+    </app-movie-category>
+    <app-movie-category [title]="'Top Rated'" [movieList]="topRatedMovies"></app-movie-category>
+    <app-region (select)="onRegionSelected($event)"></app-region>
+    <div class="movie-categories text-white ">
+    <app-movie-category *ngIf="recommendedMovies.length" [title]="'Because you want to see movies in ' + selectedRegion"
+      [movieList]="recommendedMovies">
+    </app-movie-category>
+    <app-movie-category [title]="'Upcoming'" [movieList]="upcommingMovies"></app-movie-category>
+    <app-movie-category [title]="'Now Playing'" [movieList]="nowPlayingMovies"></app-movie-category>
+  </div>
+  <app-sidebar *ngIf="(pref.sidebarOpen$ | async)" (close)="pref.closeSidebar()" (generate)="handleGenerate($event)">
+  </app-sidebar>
+
+<!--  <div *ngIf="recommendedMovies.length">
+
+    <h2 class="section-title">
+      Recommended For You
+    </h2>
+
+    <div class="movie-grid">
+      <app-movie-card *ngFor="let movie of recommendedMovies" [movie]="movie">
+      </app-movie-card>
+    </div>-->
+  </div>

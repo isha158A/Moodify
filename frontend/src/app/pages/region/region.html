@@ -1,0 +1,29 @@
+<div class="wrapper">
+  <div class="regional-container">
+
+    <!-- LEFT -->
+    <div class="left">
+      <h1>🌍 Regional Content Hub</h1>
+
+      <p>
+        Explore cinema in your own language — from Tollywood to Mollywood,
+        Bengali classics to Punjabi hits.
+      </p>
+
+      <div class="language-buttons">
+        <button
+          *ngFor="let lang of languages; trackBy: trackByCode"
+          (click)="selectLanguage(lang.code)"
+          [class.active]="selectedLang === lang.code">
+          {{ lang.name }}
+        </button>
+      </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="right">
+      <img src="assets/images/logo.png" alt="preview">
+    </div>
+
+  </div>
+</div>

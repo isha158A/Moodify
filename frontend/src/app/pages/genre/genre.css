@@ -1,0 +1,172 @@
+.genre-container {
+  position: relative;
+  z-index: 5;
+  margin-top: 30px;
+  margin: 20px 20px 20px 20px;
+  padding: 20px 20px 20px 20px;
+  max-width: 1400px;
+  border-radius: 20px;
+
+  background: rgba(20, 20, 25, 0.7);
+  backdrop-filter: blur(20px);
+
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+  border: 1px solid rgba(255,255,255,0.05);
+}
+.genre-container h2 {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: rgb(234, 21, 21);
+}
+
+.genre-container p {
+  color: #aaa;
+  margin-bottom: 25px;
+}
+.genre-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 18px;
+}
+.genre-card {
+  padding: 18px;
+  border-radius: 16px;
+  text-align: center;
+  cursor: pointer;
+   position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 15px;
+}
+.genre-card:hover {
+  transform: translateY(-6px) scale(1.03);
+}
+.genre-card.active {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+
+  border: 2px solid rgba(255,255,255,0.2);
+
+  box-shadow: 
+    0 0 20px rgba(77,163,255,0.6),
+    inset 0 0 10px rgba(255,255,255,0.1);
+
+  transform: translateY(-6px) scale(1.05);
+}
+.genre-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+
+  background: linear-gradient(
+    120deg,
+    rgba(255,255,255,0.15),
+    transparent
+  );
+
+  opacity: 0;
+  transition: 0.3s;
+}
+
+.genre-card.active::before {
+  opacity: 1;
+}
+.action {
+  background: linear-gradient(135deg, #ff0000, #990000);
+}
+
+.comedy {
+  background: linear-gradient(135deg, #ffb300, #ff7b00);
+}
+
+.romance {
+  background: linear-gradient(135deg, #ff66cc, #9b59b6);
+}
+
+.thriller {
+  background: linear-gradient(135deg, #0f172a, #1e3a8a);
+}
+
+.drama {
+  background: linear-gradient(135deg, #2c3e50, #6a5acd);
+}
+
+.horror {
+  background: linear-gradient(135deg, #3b0000, #8b0000);
+}
+
+.scifi {
+  background: linear-gradient(135deg, #0f4c75, #00b4d8);
+}
+
+.biography {
+  background: linear-gradient(135deg, #2e7d32, #66bb6a);
+}
+
+.animation {
+  background: linear-gradient(135deg, #ff9800, #ffc107);
+}
+
+.documentary {
+  background: linear-gradient(135deg, #3e3e3e, #757575);
+}
+
+.family {
+  background: linear-gradient(135deg, #ff416c, #ff4b2b);
+}
+
+.mystery {
+  background: linear-gradient(135deg, #4a148c, #6a1b9a);
+}
+
+@media (max-width: 1200px) {
+  .genre-container {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 900px) {
+  .genre-grid {
+    gap: 14px;
+  }
+}
+
+@media (max-width: 600px) {
+  .genre-container {
+    padding: 15px;
+  }
+
+  .genre-card {
+    padding: 14px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 400px) {
+  .genre-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .genre-card {
+    padding: 12px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 280px) {
+  .genre-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .genre-card {
+    padding: 10px;
+    font-size: 12px;
+  }
+}

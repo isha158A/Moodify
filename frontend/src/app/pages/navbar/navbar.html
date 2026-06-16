@@ -1,0 +1,51 @@
+<nav class="nav">
+  <div class="header" [class.scrolled]="show">
+    <img class="nav_logo" src="assets/images/logo.png" alt="Logo" />
+<div class="search-container" [class.active]="searchOpen">
+  <input
+    type="text"
+    placeholder="Search movies..."
+    [(ngModel)]="searchTerm"
+    (keyup.enter)="onSearch()"
+  />
+
+  <button (click)="toggleSearch()">
+    <i class="fas fa-search"></i>
+  </button>
+</div>
+    <div class="links">
+      <a routerLink="/home">Home</a>
+      <!-- <a routerLink="/profile">Profile</a>-->
+      <a routerLink="/mylist">My List</a>
+      <button (click)="openSidebar()" class="nav-btn">Movie Recommendation</button>
+    </div>
+
+    <button class="menu-btn" (click)="toggleMobileMenu()">☰</button>
+
+    <div class="mobile-menu" [class.open]="mobileMenuOpen">
+      <a routerLink="/home">Home</a><br>
+      <a routerLink="/mylist">My List</a><br>
+      <button (click)="openSidebar()">Movie Recommendation</button>
+    </div>
+        <img class="nav_avatar" src="https://upload.wikimedia.org/wikipedia/commons/0/0b/Netflix-avatar.png"
+          (click)="toggleMenu()" />
+
+        <div class="link" [class.open]="menuOpen">
+          <div class="profile">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/0/0b/Netflix-avatar.png">
+            <div>
+              <h4>{{ user.firstName }}</h4>
+              <p>{{ user.email }}</p>
+            </div>
+          </div>
+
+          <a routerLink="/account" (click)="closeMenu()">Account</a>
+
+          <!-- <a routerLink="/signup" (click)="closeMenu()">Sign Up</a>
+ <a routerLink="/profile" (click)="closeMenu()">Profile</a>
+    <a routerLink="/mylist" (click)="closeMenu()">My List</a>-->
+          <a (click)="signOut()">Sign Out</a>
+        </div>
+
+      </div>
+</nav>

@@ -1,0 +1,96 @@
+<div class="details-page" *ngIf="movie">
+  <button class="back-btn" type="button" (click)="goBack()" aria-label="Go back">
+    <span class="arrow">&larr;</span>
+  </button>
+
+  <div class="details-banner">
+    <img
+      *ngIf="movie?.backdrop_path"
+      [src]="tmdbConfig.imagePath + movie.backdrop_path"
+      [alt]="movie.original_title"
+    />
+ 
+
+  <div class="details-info">
+    <h1>{{ movie.original_title }}</h1>
+<div class="movie-badges">
+
+  <span class="badge rating">
+    ⭐ {{ movie?.vote_average }}
+  </span>
+
+  <span class="badge">
+    {{ movie?.release_date | date:'yyyy' }}
+  </span>
+
+  <span class="badge">
+    {{ movie?.original_language | uppercase }}
+  </span>
+
+  <span class="badge">
+    {{ movie?.runtime }} min
+  </span>
+
+</div>
+<div class="genres" *ngIf="movie.genres">
+  <span class="genre" *ngFor="let g of movie.genres">
+    {{ g.name }}
+  </span>
+</div>
+    <div class="details-actions">
+      <button class="play-btn" type="button" (click)="openTrailer()">
+        &#9654; Play
+      </button>
+      <button class="info-btn" type="button" (click)="toggleOverview()">
+        More Info
+      </button>
+      <button class="mylist-btn" type="button" (click)="toggleMyList(movie)">
+        {{ isInList(movie) ? 'Remove from List' : 'Add to List' }}
+      </button>
+    </div>
+
+    <div class="overview" *ngIf="showOverview">
+      <p>{{ movie.overview }}</p>
+    </div>
+  </div>
+ </div>
+  <div class="trailer-overlay" *ngIf="showTrailer" (click)="closeTrailer()">
+    <div class="trailer-modal" (click)="$event.stopPropagation()">
+      <button class="close-btn" type="button" (click)="closeTrailer()" aria-label="Close trailer">
+        &times;
+      </button>
+
+      <app-trailer *ngIf="trailerKey" [youtubeKey]="trailerKey"></app-trailer>
+    </div>
+  </div>
+  <div class="cast-section">
+  <h3>Top Cast</h3>
+
+  <div class="cast-list">
+
+    <div
+      class="cast-card"
+      *ngFor="let actor of movie?.credits?.cast?.slice(0, 8)"
+    >
+
+      <img
+        [src]="actor.profile_path
+          ? 'https://image.tmdb.org/t/p/w185' + actor.profile_path
+          : 'assets/no-profile.png'"
+      />
+
+      <p class="actor-name">{{ actor.name }}</p>
+
+      <p class="character-name">
+        {{ actor.character }}
+      </p>
+
+    </div>
+
+  </div>
+</div>
+  <app-movie-category
+  [title]="'More Like This'"
+  [movieList]="similarMovies">
+</app-movie-category>
+</div>

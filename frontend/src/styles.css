@@ -1,0 +1,15 @@
+/* You can add global styles to this file, and also import other style fil*/
+@import "swiper/css/bundle";
+@import "video.js/dist/video-js.css";
+@import "tailwindcss";
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+ body{
+    width: 100%;
+  height: 100%;
+  background: #111;
+    overflow-x: hidden;
+ }

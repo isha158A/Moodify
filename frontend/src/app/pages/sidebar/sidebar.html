@@ -1,0 +1,17 @@
+<div class="overlay" (click)="close.emit()"></div>
+
+<div class="sidebar" (click)="$event.stopPropagation()">
+
+  <h2>Recommendation For You</h2>
+
+  <app-mood (select)="selectedMood = $event"></app-mood>
+
+  <app-genre (select)="selectedGenre = $event"></app-genre>
+
+  <app-region (select)="selectedRegion = $event"></app-region>
+
+  <button class="generate-btn" (click)="onGenerate()">
+    Generate Movies
+  </button>
+
+</div>

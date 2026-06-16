@@ -1,0 +1,10 @@
+<div class="movie-grid">
+  <div 
+    class="movie-card"
+    *ngFor="let movie of movies"
+    [routerLink]="['/movie-details', movie.id]">
+
+    <img [src]="tmdbConfig.imagePath + movie.poster_path" 
+    loading="lazy"/>
+  </div>
+</div>

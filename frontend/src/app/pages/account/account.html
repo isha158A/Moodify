@@ -1,0 +1,66 @@
+<div class="account-wrapper bg" [ngStyle]="{ 'background-image': 'url(' + bgUrl + ')' }">
+
+    <div class="overlay"></div>
+   
+    <div class="account-card">
+        <button class="back-btn" (click)="goBack()">
+  &#8592; Back
+</button>
+        <h1>Account Details</h1>
+        <div class="profile-header">
+            <div class="avatar-wrapper">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/0/0b/Netflix-avatar.png" class="nav_avatar" />
+
+            </div>
+        </div>
+<form *ngIf="profileForm" [formGroup]="profileForm">            <p>First Name:</p>
+            <div class="info-box">
+                <input type="text" formControlName="firstName" class="profile-input" />
+            </div>
+            <p>Last Name:</p>
+            <div class="info-box">
+                <input type="text" formControlName="lastName" class="profile-input"  />
+            </div>
+            <p>Email Id:</p>
+            <div class="info-box">
+                <input type="email" formControlName="email" class="profile-input"  />
+                <small class="note">Email cannot be changed</small>
+            </div>
+            <!--<p>Phone Number:</p>
+            <div class="info-box">
+                <input type="text" formControlName="phone" class="profile-input" />
+            </div>
+        -->
+            <div class="profile-actions">
+                <button type="button" class="edit-btn" *ngIf="!isEditing" (click)="toggleEdit()">
+                    Edit Profile
+                </button>
+                <button type="button" class="edit-btn" *ngIf="!isEditing" (click)="openDeleteModal()">
+                    Delete Profile
+                </button>
+
+                <button type="button" class="edit-btn" *ngIf="isEditing" (click)="saveChanges()" [disabled]="isLoading">
+                    <span *ngIf="!isLoading">Save</span>
+                    <span *ngIf="isLoading">Saving...</span>
+                </button>
+
+                <button type="button" class="logout-btn" *ngIf="isEditing" (click)="toggleEdit()">
+                    Cancel
+                </button>
+            </div>
+
+        </form>
+
+
+    </div>
+    <div class="modal-overlay" *ngIf="showDeleteModal">
+        <div class="modal-box">
+            <h3>Delete Account</h3>
+            <p>Are you sure you want to delete your account? This action cannot be undone.</p>
+
+            <div class="modal-buttons">
+                <button class="delete-btn" (click)="confirmDelete()">Yes, Delete</button>
+                <button class="cancel-btn" (click)="closeDeleteModal()">Cancel</button>
+            </div>
+        </div>
+    </div>

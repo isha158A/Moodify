@@ -1,0 +1,85 @@
+[{
+  "_id": {
+    "$oid": "69e2880a1fe2491de629e8dc"
+  },
+  "firstName": "Isha",
+  "lastName": "ARORA",
+  "email": "isha@12gmail.com",
+  "password": "b4cd692fc80a7622328f8743575c450617d673b3f4e13f0dcbd60f31d48f7667",
+  "createdAt": {
+    "$date": "2026-04-17T19:20:42.033Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-17T19:20:42.033Z"
+  },
+  "__v": 0,
+  "myList": []
+},
+{
+  "_id": {
+    "$oid": "69e288941fe2491de629e8dd"
+  },
+  "firstName": "isha",
+  "lastName": "ARora",
+  "email": "isha@1a12gmail.com",
+  "password": "b4cd692fc80a7622328f8743575c450617d673b3f4e13f0dcbd60f31d48f7667",
+  "createdAt": {
+    "$date": "2026-04-17T19:23:00.928Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-17T19:23:00.928Z"
+  },
+  "__v": 0,
+  "myList": []
+},
+{
+  "_id": {
+    "$oid": "69e28b6a1fe2491de629e8de"
+  },
+  "firstName": "isha",
+  "lastName": "arora",
+  "email": "isha5562@gmail.com",
+  "password": "7f446e597325191c27c4633aabbfde1c6ded3479da32cd23606cb9912c0008fa",
+  "createdAt": {
+    "$date": "2026-04-17T19:35:06.217Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-17T19:35:06.217Z"
+  },
+  "__v": 0,
+  "myList": []
+},
+{
+  "_id": {
+    "$oid": "69e61ba59a03d46c0caa5ee4"
+  },
+  "firstName": "ishahehehehehehehe",
+  "lastName": "aroraaaa",
+  "email": "arora.isha158@gmail.com",
+  "password": "7f446e597325191c27c4633aabbfde1c6ded3479da32cd23606cb9912c0008fa",
+  "createdAt": {
+    "$date": "2026-04-20T12:27:17.566Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-28T16:05:53.165Z"
+  },
+  "__v": 4,
+  "myList": []
+},
+{
+  "_id": {
+    "$oid": "69e709718605a14a51eb9ded"
+  },
+  "firstName": "teeraaaaa",
+  "lastName": "kwww",
+  "email": "teera@gmail.com",
+  "password": "7f446e597325191c27c4633aabbfde1c6ded3479da32cd23606cb9912c0008fa",
+  "createdAt": {
+    "$date": "2026-04-21T05:21:54.006Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-29T11:18:08.119Z"
+  },
+  "__v": 52,
+  "myList": []
+}]

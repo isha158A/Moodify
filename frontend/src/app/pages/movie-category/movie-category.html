@@ -1,0 +1,22 @@
+<div class="movie-row">
+  <div class="title-row">
+    <h4 class="title">{{ title }}</h4>
+    
+  </div>
+  <swiper-container [breakpoints]="{
+      '320': { slidesPerView: 3, spaceBetween: 10 },
+      '480': { slidesPerView: 4, spaceBetween: 12 },
+      '768': { slidesPerView: 5, spaceBetween: 14 },
+      '1024': { slidesPerView: 6, spaceBetween: 15 }
+    }" navigation="true" pagination="false" loop="true" class="mySwiper">
+
+    <swiper-slide *ngFor="let movie of movieList; trackBy: trackByMovieId">
+
+     <app-movie-card [movie]="movie"></app-movie-card>
+    </swiper-slide>
+  </swiper-container>
+<ng-container *ngIf="!movieList || movieList.length === 0">
+  <p>No movies in your list yet!</p>
+</ng-container>
+
+</div>

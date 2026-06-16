@@ -1,0 +1,128 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(2px);
+  z-index: 1000;
+  transition: 0.3s;
+}
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 720px;
+  max-width: 90%;
+  height: 100vh;
+  padding: 25px;
+  backdrop-filter: blur(10px);
+  background: rgba(20, 20, 20, 0.85);
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+
+  z-index: 1000;
+
+  transform: translateX(100%);
+  animation: slideIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.sidebar h2 {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 15px;
+  background: linear-gradient(90deg, #ff416c, #ff4b2b);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.sidebar app-mood,
+.sidebar app-genre,
+.sidebar app-region {
+  display: block;
+  margin-bottom: 25px;
+}
+
+.generate-btn {
+  width: 100%;
+  margin-top: 20px;
+  padding: 14px;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(90deg, #ff416c, #ff4b2b);
+  color: white;
+  font-weight: 600;
+
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+.generate-btn:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 10px 25px rgba(255, 65, 108, 0.5);
+}
+
+.generate-btn:active {
+  transform: scale(0.97);
+}
+
+.sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #ff416c88, #ff4b2b88);
+  border-radius: 6px;
+}
+
+@media (max-width: 1024px) {
+  .sidebar {
+    width: 360px;
+    padding: 20px;
+  }
+}
+@media (max-width: 768px) {
+  .sidebar {
+    top: auto;
+    bottom: 0;
+    height: 85vh;
+
+    transform: translateY(100%);
+    animation: slideUp 0.4s ease forwards;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 480px) {
+  .sidebar {
+    padding: 15px;
+  }
+
+  .sidebar h2 {
+    font-size: 18px;
+  }
+
+  .generate-btn {
+    padding: 12px;
+    font-size: 14px;
+  }
+}
